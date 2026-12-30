@@ -23,3 +23,7 @@ A task management app with individual user accounts: React (Vite) dashboard, Exp
 - Task queries always filter by `user_id`, so users can only access their own tasks.
 - Row Level Security policies protect the data even from direct anon-key access.
 - Logout revokes the session server-side and clears the token client-side.
+
+## Deployment (Vercel)
+- **API**: deploy `server/` as a Vercel project (serverless function in `api/index.js`). Set env vars `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in the Vercel dashboard.
+- **Client**: deploy `client/` as a second Vercel project with env var `VITE_API_URL` set to the API project URL (e.g. https://your-api.vercel.app).
